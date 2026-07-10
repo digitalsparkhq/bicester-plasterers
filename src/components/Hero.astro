@@ -1,0 +1,95 @@
+---
+// src/components/Hero.astro
+import QuoteForm from './QuoteForm.astro';
+---
+
+<section class="relative min-h-[80vh] flex items-center pt-16 pb-32 md:pt-24 md:pb-40 px-4 overflow-hidden mt-[-104px]">
+  
+  <div class="absolute inset-0 z-0 bg-brand-dark">
+    <!-- Overlay to ensure text is highly readable against the dark theme -->
+    <div class="absolute inset-0 bg-slate-900/75 z-10 mix-blend-multiply"></div>
+    
+    <div id="hero-slider" class="relative w-full h-full">
+      <!-- 5 Local Hero Images (Ensure you upload rendering images named hero1 to hero5) -->
+      <img src="/images/hero1.jpg" alt="Premium Silicone Rendering" class="slide absolute inset-0 w-full h-full object-cover opacity-100 transition-opacity duration-1000" />
+      <img src="/images/hero2.jpg" alt="External Wall Transformation" class="slide absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-1000" />
+      <img src="/images/hero3.jpg" alt="Modern Render Finishes" class="slide absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-1000" />
+      <img src="/images/hero4.jpg" alt="Property Exterior Makeover" class="slide absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-1000" />
+      <img src="/images/hero5.jpg" alt="Professional Rendering Application" class="slide absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-1000" />
+    </div>
+  </div>
+
+  <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 items-center relative z-20 w-full mt-24">
+    
+    <div class="animate-slideUp">
+      <h1 class="text-5xl md:text-6xl lg:text-7xl font-black leading-tight mb-6 text-white tracking-tight">
+        Premium Rendering, <br/>
+        <span class="text-slate-300 font-light">Flawless Finish.</span>
+      </h1>
+      <p class="text-lg md:text-xl text-slate-200 mb-10 max-w-lg leading-relaxed font-light">
+        Specialists in complete external rendering systems. We transform properties across South Wales with durable, weather-resistant, and modern finishes.
+      </p>
+      
+      <div class="flex flex-wrap items-center gap-4">
+        <!-- Trust Badge 1 -->
+        <div class="flex items-center gap-2 text-white bg-white/10 px-4 py-2 rounded-full backdrop-blur-md border border-white/20 shadow-lg">
+          <svg class="w-5 h-5 text-brand-accent" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>
+          <span class="text-sm font-medium tracking-wide">Premium Silicone Render</span>
+        </div>
+        <!-- Trust Badge 2 -->
+        <div class="flex items-center gap-2 text-white bg-white/10 px-4 py-2 rounded-full backdrop-blur-md border border-white/20 shadow-lg">
+          <svg class="w-5 h-5 text-brand-accent" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>
+          <span class="text-sm font-medium tracking-wide">Weather & Damp Resistant</span>
+        </div>
+      </div>
+    </div>
+    
+    <div class="z-10 relative md:ml-auto w-full animate-slideInRight">
+       <QuoteForm />
+    </div>
+
+  </div>
+</section>
+
+<style>
+  @keyframes slideUp {
+    0% { opacity: 0; transform: translateY(60px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+  
+  @keyframes slideInRight {
+    0% { opacity: 0; transform: translateX(60px); }
+    100% { opacity: 1; transform: translateX(0); }
+  }
+
+  .animate-slideUp {
+    animation: slideUp 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  
+  .animate-slideInRight {
+    animation: slideInRight 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation-delay: 0.4s;
+    opacity: 0; /* Ensures it stays hidden during the delay */
+  }
+</style>
+
+<script>
+  // Simple, lightweight Crossfade Slider Logic (Now handles 5 images)
+  const slides = document.querySelectorAll('.slide');
+  let currentSlide = 0;
+
+  if (slides.length > 1) {
+    setInterval(() => {
+      // Fade out current slide
+      slides[currentSlide].classList.remove('opacity-100');
+      slides[currentSlide].classList.add('opacity-0');
+      
+      // Move to next slide
+      currentSlide = (currentSlide + 1) % slides.length;
+      
+      // Fade in new slide
+      slides[currentSlide].classList.remove('opacity-0');
+      slides[currentSlide].classList.add('opacity-100');
+    }, 5000); // Transitions every 5 seconds
+  }
+</script>

@@ -1,0 +1,26 @@
+@import "tailwindcss";
+
+@theme {
+  /* ProRend Branding Colors */
+  --color-brand-dark: #0a0a0a; /* Deep Carbon Black from the logo background/clothing */
+  --color-brand-accent: #005be6; /* Vibrant Electric Blue from the 'REND' text and house outline */
+  --color-brand-light: #f8fafc; /* Crisp, clean background for contrast */
+  
+  --animate-rise-up: riseUp 0.8s ease forwards;
+}
+
+@keyframes riseUp {
+  0% {
+    opacity: 0;
+    transform: translateY(60px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Base styles for the mobile menu lock */
+body.menu-open {
+  overflow: hidden;
+}

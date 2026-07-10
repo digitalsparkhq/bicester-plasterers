@@ -1,0 +1,137 @@
+---
+// src/components/FAQ.astro
+const faqs = [
+  {
+    question: "What areas do you cover?",
+    answer: "We are based in Pontypridd and proudly cover South Wales, including Cardiff, Tonteg, Church Village, and the surrounding areas. If you are slightly outside these regions, feel free to reach out as we can often accommodate nearby locations."
+  },
+  {
+    question: "Why should I choose silicone render over traditional finishes?",
+    answer: "Silicone render is one of the best systems on the market. It is highly durable, water-resistant, and breathable. Unlike traditional finishes, it is flexible (which prevents cracking) and requires very low maintenance. The colour is mixed directly into the render, meaning no regular painting is required, and dirt washes away easily."
+  },
+  {
+    question: "What types of exterior work do you handle?",
+    answer: "We specialise in complete rendering systems tailored to your property. This includes everything from hacking off old failed render and substrate repairs, to applying W2 waterproof damp course systems, and finishing with premium silicone or monocouche renders."
+  },
+  {
+    question: "How do you prepare the walls before rendering?",
+    answer: "Proper preparation is the key to a long-lasting finish. We completely hack off the existing failed render back to the original substrate. We then repair the blockwork, install treated timber battens and cement boards where necessary, and apply premium primers to ensure maximum adhesion."
+  },
+  {
+    question: "How is the render applied?",
+    answer: "While we are fully trained in traditional methods, we often use advanced Mixxmann S3 rendering machines to spray systems like Eco Rend SF15 Thin Coat. Machine spraying guarantees a highly efficient, fast, and flawlessly even application for a perfect modern look."
+  },
+  {
+    question: "Do you offer free quotes?",
+    answer: "Yes, we provide free, no-obligation quotes and honest pricing for all rendering and property improvement inquiries. Just send us a message on WhatsApp or give us a call to discuss your project."
+  }
+];
+---
+
+<section id="faq" class="py-20 md:py-28 bg-brand-light px-4">
+  <div class="max-w-4xl mx-auto">
+    
+    <div class="text-center mb-16 animate-slideUp">
+      <h2 class="text-3xl md:text-4xl lg:text-5xl font-black text-brand-dark mb-4 tracking-tight">Frequently Asked Questions</h2>
+      <p class="text-lg text-slate-600 font-light">Everything you need to know about our external rendering and property improvement services.</p>
+    </div>
+
+    <div class="space-y-4">
+      {faqs.map((faq, index) => (
+        <div class="faq-item bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden transition-all duration-300 hover:shadow-md animate-slideUp" style={`animation-delay: ${index * 0.1}s; opacity: 0;`}>
+          <button class="faq-button w-full px-6 py-5 text-left flex justify-between items-center focus:outline-none cursor-pointer group">
+            <span class="font-bold text-lg text-brand-dark group-hover:text-brand-accent transition-colors">{faq.question}</span>
+            <div class="faq-icon flex-shrink-0 ml-4 w-8 h-8 rounded-full bg-slate-50 flex items-center justify-center border border-slate-100 transition-colors duration-300 group-hover:bg-brand-accent/10">
+              <svg class="w-5 h-5 text-brand-accent transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+              </svg>
+            </div>
+          </button>
+          
+          <div class="faq-answer-wrapper grid grid-rows-[0fr] transition-all duration-300 ease-in-out">
+            <div class="overflow-hidden">
+              <p class="px-6 pb-5 text-slate-600 leading-relaxed">
+                {faq.answer}
+              </p>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+
+  </div>
+</section>
+
+<style>
+  /* Keeps the grid-based accordion smooth */
+  .faq-item.is-open .faq-answer-wrapper {
+    grid-template-rows: 1fr;
+  }
+  .faq-item.is-open .faq-icon svg {
+    transform: rotate(180deg);
+  }
+  .faq-item.is-open .faq-icon {
+    background-color: var(--color-brand-dark);
+    border-color: var(--color-brand-dark);
+  }
+  .faq-item.is-open .faq-icon svg {
+    color: white;
+  }
+
+  /* Entrance animations */
+  @keyframes slideUp {
+    0% { opacity: 0; transform: translateY(40px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+  
+  .animate-slideUp {
+    animation: slideUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+</style>
+
+<script>
+  // Setup intersection observer to trigger entrance animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      // 1. Tell TypeScript this is definitely an HTMLElement
+      const target = entry.target as HTMLElement; 
+      
+      if (entry.isIntersecting) {
+        // The CSS animation starts playing as soon as the element is visible
+        target.style.animationPlayState = 'running';
+        observer.unobserve(target);
+      } else {
+        // Pause animation until it scrolls into view
+        target.style.animationPlayState = 'paused';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.animate-slideUp').forEach(el => {
+    // 2. Tell TypeScript this is definitely an HTMLElement
+    const target = el as HTMLElement;
+    target.style.animationPlayState = 'paused';
+    observer.observe(target);
+  });
+
+  // Setup Accordion Logic
+  const faqItems = document.querySelectorAll('.faq-item');
+
+  faqItems.forEach(item => {
+    const button = item.querySelector('.faq-button');
+    
+    button?.addEventListener('click', () => {
+      const isOpen = item.classList.contains('is-open');
+      
+      // Optional: Close all other accordions when one is opened
+      faqItems.forEach(otherItem => {
+        otherItem.classList.remove('is-open');
+      });
+
+      // Toggle the clicked one
+      if (!isOpen) {
+        item.classList.add('is-open');
+      }
+    });
+  });
+</script>

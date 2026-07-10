@@ -1,0 +1,100 @@
+---
+// src/components/AboutPreview.astro
+---
+
+<section id="about-preview" class="py-20 md:py-28 bg-white relative z-10 overflow-hidden">
+  <div class="max-w-7xl mx-auto px-4 grid md:grid-cols-2 gap-12 lg:gap-20 items-center">
+    
+    <div class="relative w-full max-w-md mx-auto md:mx-0">
+      <div class="absolute inset-[-14px] border-2 border-slate-100 rounded-2xl -z-10"></div>
+      
+      <div class="bg-slate-100 p-4 rounded-xl relative shadow-sm">
+        <img src="/images/hero3.jpg" alt="ProRend External Rendering Specialists" class="w-full h-auto aspect-[4/5] object-cover rounded-lg shadow-md" />
+      </div>
+    </div>
+
+    <div>
+      <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold text-brand-dark mb-6 leading-tight">
+        Trusted Rendering Specialists in South Wales
+      </h2>
+
+      <p class="text-lg text-slate-600 leading-relaxed mb-10">
+        We specialise in complete rendering systems that transform the appearance of your property while providing long-lasting protection from the British weather. From premium silicone render finishes to advanced W2 damp proofing, we deliver clean, modern, and highly durable results tailored to your home.
+      </p>
+
+      <div class="stats-container grid grid-cols-2 gap-y-10 gap-x-6">
+        
+        <div class="stat">
+          <h3 class="text-4xl md:text-5xl font-black text-brand-dark mb-1">
+            <span class="counter" data-target="10">0</span>+
+          </h3>
+          <p class="text-sm font-bold text-slate-500 uppercase tracking-wider">Years Experience</p>
+        </div>
+
+        <div class="stat">
+          <h3 class="text-4xl md:text-5xl font-black text-brand-dark mb-1">
+            <span class="counter" data-target="100">0</span>+
+          </h3>
+          <p class="text-sm font-bold text-slate-500 uppercase tracking-wider">Projects Completed</p>
+        </div>
+
+        <div class="stat">
+          <h3 class="text-4xl md:text-5xl font-black text-brand-dark mb-1">
+            <span class="counter" data-target="100">0</span>%
+          </h3>
+          <p class="text-sm font-bold text-slate-500 uppercase tracking-wider">Client Satisfaction</p>
+        </div>
+
+        <div class="stat">
+          <h3 class="text-4xl md:text-5xl font-black text-brand-dark mb-1">
+            <span class="counter" data-target="20">0</span>+
+          </h3>
+          <p class="text-sm font-bold text-slate-500 uppercase tracking-wider">5-Star Reviews</p>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<script>
+  // TypeScript safe query selectors
+  const counters = document.querySelectorAll('.counter') as NodeListOf<HTMLElement>;
+  const statsContainer = document.querySelector('.stats-container');
+
+  const startCounters = () => {
+    counters.forEach(counter => {
+      // Safely parse the target attribute, fallback to 0 if missing
+      const target = parseInt(counter.getAttribute('data-target') || '0', 10);
+      let count = 0;
+
+      const update = () => {
+        // Adjust this divider to change animation speed (lower = faster)
+        const increment = target / 60;
+
+        if (count < target) {
+          count += increment;
+          counter.innerText = Math.ceil(count).toString();
+          requestAnimationFrame(update);
+        } else {
+          // Ensure it lands exactly on the target number
+          counter.innerText = target.toString();
+        }
+      };
+
+      update();
+    });
+  };
+
+  if (statsContainer) {
+    const observer = new IntersectionObserver(entries => {
+      if (entries[0].isIntersecting) {
+        startCounters();
+        observer.disconnect(); // Only run the animation once
+      }
+    }, { threshold: 0.3 }); // Triggers when 30% of the stats section is visible
+
+    observer.observe(statsContainer);
+  }
+</script>

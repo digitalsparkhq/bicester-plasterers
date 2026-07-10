@@ -1,0 +1,166 @@
+---
+// src/components/GalleryPreview.astro
+---
+<section id="gallery" class="py-20 bg-brand-light px-4 overflow-hidden">
+  <div class="max-w-7xl mx-auto">
+    
+    <div class="gallery-header text-center max-w-2xl mx-auto mb-16">
+      <h2 class="text-3xl md:text-4xl font-bold text-brand-dark mb-4">Our Recent Transformations</h2>
+      <p class="text-slate-600 text-lg">Click any image to view our flawless silicone render finishes up close.</p>
+    </div>
+
+    <div class="gallery-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      
+      <div class="gallery-item group cursor-pointer overflow-hidden rounded-2xl shadow-md hover:shadow-xl transition-all duration-300">
+        <img src="/images/hero1.jpg" alt="Premium Silicone Render Finish" class="w-full h-72 object-cover transform group-hover:scale-105 transition-transform duration-700" />
+      </div>
+
+      <div class="gallery-item group cursor-pointer overflow-hidden rounded-2xl shadow-md hover:shadow-xl transition-all duration-300">
+        <img src="/images/hero2.jpg" alt="External Rendering Transformation" class="w-full h-72 object-cover transform group-hover:scale-105 transition-transform duration-700" />
+      </div>
+
+      <div class="gallery-item group cursor-pointer overflow-hidden rounded-2xl shadow-md hover:shadow-xl transition-all duration-300">
+        <img src="/images/hero3.jpg" alt="Modern Render Finish in South Wales" class="w-full h-72 object-cover transform group-hover:scale-105 transition-transform duration-700" />
+      </div>
+
+      <div class="gallery-item group cursor-pointer overflow-hidden rounded-2xl shadow-md hover:shadow-xl transition-all duration-300">
+        <img src="/images/hero4.jpg" alt="Property Exterior Makeover" class="w-full h-72 object-cover transform group-hover:scale-105 transition-transform duration-700" />
+      </div>
+
+      <div class="gallery-item group cursor-pointer overflow-hidden rounded-2xl shadow-md hover:shadow-xl transition-all duration-300">
+        <img src="/images/hero5.jpg" alt="Professional Rendering Application" class="w-full h-72 object-cover transform group-hover:scale-105 transition-transform duration-700" />
+      </div>
+
+      <div class="gallery-item group cursor-pointer overflow-hidden rounded-2xl shadow-md hover:shadow-xl transition-all duration-300">
+        <img src="/images/gallery.jpg" alt="Smooth Silicone Render Results" class="w-full h-72 object-cover transform group-hover:scale-105 transition-transform duration-700" />
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div id="lightbox" class="fixed inset-0 z-[200] hidden items-center justify-center bg-slate-900/95 backdrop-blur-md opacity-0 transition-opacity duration-300">
+  
+  <button id="closeLightbox" class="absolute top-6 right-6 lg:top-10 lg:right-10 text-white hover:text-gray-300 z-10 p-2 cursor-pointer transition-colors">
+    <svg class="w-8 h-8 md:w-10 md:h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+    </svg>
+  </button>
+
+  <div class="relative w-full max-w-5xl mx-auto px-4 flex justify-center">
+    <img id="lightboxImage" src="" alt="Full screen preview" class="max-h-[85vh] w-auto rounded-lg shadow-2xl scale-95 transition-transform duration-300 object-contain" />
+  </div>
+
+</div>
+
+<style>
+/* ---------- SCROLL ANIMATIONS ---------- */
+.gallery-header {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: 0.8s cubic-bezier(.22,.61,.36,1);
+}
+.gallery-header.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.gallery-item {
+  opacity: 0;
+  transform: translateY(40px) scale(0.95);
+  transition: 0.6s cubic-bezier(.22,.61,.36,1);
+}
+.gallery-item.visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Staggered entrance for the 6 items */
+.gallery-item:nth-child(1) { transition-delay: 0.0s; }
+.gallery-item:nth-child(2) { transition-delay: 0.1s; }
+.gallery-item:nth-child(3) { transition-delay: 0.2s; }
+.gallery-item:nth-child(4) { transition-delay: 0.3s; }
+.gallery-item:nth-child(5) { transition-delay: 0.4s; }
+.gallery-item:nth-child(6) { transition-delay: 0.5s; }
+</style>
+
+<script>
+  // 1. Scroll Reveal Animation Logic
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  const animatedElements = document.querySelectorAll('.gallery-header, .gallery-item');
+  animatedElements.forEach(el => observer.observe(el));
+
+
+  // 2. Lightbox Logic
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightboxImage') as HTMLImageElement | null;
+  const closeBtn = document.getElementById('closeLightbox');
+  const galleryImages = document.querySelectorAll('.gallery-item img');
+
+  // Open Lightbox
+  galleryImages.forEach(img => {
+    img.addEventListener('click', (e) => {
+      const target = e.target as HTMLImageElement;
+      
+      if (lightbox && lightboxImg) {
+        // Set the source of the lightbox image to the clicked image's source
+        lightboxImg.src = target.src;
+        
+        // Unhide the flex container
+        lightbox.classList.remove('hidden');
+        lightbox.classList.add('flex');
+        
+        // Lock background scrolling
+        document.body.style.overflow = 'hidden';
+        
+        // Slight delay to allow display:flex to apply before triggering opacity/scale animation
+        requestAnimationFrame(() => {
+          lightbox.classList.remove('opacity-0');
+          lightboxImg.classList.remove('scale-95');
+          lightboxImg.classList.add('scale-100');
+        });
+      }
+    });
+  });
+
+  // Close Lightbox Function
+  function closeLightboxFunc() {
+    if (lightbox && lightboxImg) {
+      // Trigger the exit animations
+      lightbox.classList.add('opacity-0');
+      lightboxImg.classList.remove('scale-100');
+      lightboxImg.classList.add('scale-95');
+      
+      // Wait for the CSS transition to finish before hiding the element completely
+      setTimeout(() => {
+        lightbox.classList.remove('flex');
+        lightbox.classList.add('hidden');
+        lightboxImg.src = ''; // Clear source
+        document.body.style.overflow = ''; // Restore background scrolling
+      }, 300);
+    }
+  }
+
+  // Close triggers: the X button, clicking the background, or hitting Escape
+  closeBtn?.addEventListener('click', closeLightboxFunc);
+  
+  lightbox?.addEventListener('click', (e) => {
+    // Only close if they clicked the dark background, not the image itself
+    if (e.target === lightbox) {
+      closeLightboxFunc();
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !lightbox?.classList.contains('hidden')) {
+      closeLightboxFunc();
+    }
+  });
+</script>
