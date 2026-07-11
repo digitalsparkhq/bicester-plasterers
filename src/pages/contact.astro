@@ -3,14 +3,13 @@
 import Layout from '../layouts/Layout.astro';
 ---
 
-<Layout title="Contact Us | ProRend External Rendering Specialists">
+<Layout title="Contact Us | Bicester Plasterers">
   
-  <!-- FIX: Increased min-h-[60vh] (taller image) and pt-40 md:pt-48 (pushes text below the header) -->
   <section class="relative min-h-[60vh] md:min-h-[70vh] flex items-center justify-center pt-40 md:pt-48 pb-16 px-4 overflow-hidden mt-[-104px]">
     
     <div class="absolute inset-0 z-0 bg-brand-dark">
       <div class="absolute inset-0 bg-slate-900/70 z-10 mix-blend-multiply"></div>
-      <img src="/images/hero2.jpg" alt="Contact ProRend External Rendering" class="absolute inset-0 w-full h-full object-cover" />
+      <img src="/images/hero1.jpg" alt="Bicester Plasterers Professional Services" class="absolute inset-0 w-full h-full object-cover" />
     </div>
 
     <div class="relative z-20 text-center animate-[riseUp_0.6s_ease_out] max-w-3xl mx-auto">
@@ -18,7 +17,7 @@ import Layout from '../layouts/Layout.astro';
         Get in <span class="text-brand-accent font-light">Touch</span>
       </h1>
       <p class="text-lg md:text-2xl text-slate-200 font-light leading-relaxed">
-        Ready to transform your property's exterior? Fill out the detailed form below for a precise quote, or reach out to us directly.
+        Ready for a flawless finish? Fill out the detailed form below for a precise quote, or reach out to us directly via phone or WhatsApp.
       </p>
     </div>
 
@@ -38,27 +37,17 @@ import Layout from '../layouts/Layout.astro';
               </div>
               <div>
                 <p class="text-sm font-bold text-slate-500 uppercase tracking-wider mb-1">Phone / WhatsApp</p>
-                <a href="tel:+447824887087" class="text-lg font-bold text-slate-800 hover:text-brand-accent transition">07824 887087</a>
+                <a href="tel:+447803162107" class="text-lg font-bold text-slate-800 hover:text-brand-accent transition">07803 162107</a>
               </div>
             </li>
             
-            <li class="flex items-start gap-4">
-              <div class="bg-white shadow-sm p-3 rounded-full text-brand-accent border border-slate-100">
-                <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 00-2 2v.01L12 13l10-6.99V6a2 2 0 00-2-2z"/><path d="M22 8.99l-10 7L2 8.99V18a2 2 0 002 2h16a2 2 0 002-2V8.99z"/></svg>
-              </div>
-              <div>
-                <p class="text-sm font-bold text-slate-500 uppercase tracking-wider mb-1">Email</p>
-                <a href="mailto:contactprorend@gmail.com" class="text-lg font-bold text-slate-800 hover:text-brand-accent transition">contactprorend@gmail.com</a>
-              </div>
-            </li>
-
             <li class="flex items-start gap-4">
               <div class="bg-white shadow-sm p-3 rounded-full text-brand-accent border border-slate-100">
                 <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z"/></svg>
               </div>
               <div>
                 <p class="text-sm font-bold text-slate-500 uppercase tracking-wider mb-1">Service Area</p>
-                <p class="text-lg font-bold text-slate-800">Pontypridd, UK, CF382TD</p>
+                <p class="text-lg font-bold text-slate-800">Bicester & Surrounding Areas</p>
               </div>
             </li>
           </ul>
@@ -79,7 +68,7 @@ import Layout from '../layouts/Layout.astro';
         <div class="bg-white border border-slate-200 w-full shadow-xl p-8 md:p-10 rounded-2xl relative">
           
           <h2 class="text-3xl font-black text-brand-dark mb-2">Request a <span class="text-slate-500 font-light">Detailed Quote</span></h2>
-          <p class="text-slate-600 mb-8 font-medium">Fill out the details below, and we'll review your external rendering project requirements.</p>
+          <p class="text-slate-600 mb-8 font-medium">Fill out the details below, and we'll review your project requirements.</p>
 
           <form id="detailed-wa-form" class="space-y-6">
             
@@ -90,11 +79,7 @@ import Layout from '../layouts/Layout.astro';
               </div>
               <div>
                 <label class="block text-sm font-bold text-slate-700 uppercase mb-2">Phone Number *</label>
-                <input type="tel" name="phone" required class="w-full bg-slate-50 border border-slate-200 focus:border-brand-accent focus:bg-white focus:ring-2 focus:ring-brand-accent/20 text-slate-800 px-4 py-3 outline-none transition-all rounded-lg" placeholder="07824 887087">
-              </div>
-              <div class="md:col-span-2">
-                <label class="block text-sm font-bold text-slate-700 uppercase mb-2">Email Address</label>
-                <input type="email" name="email" class="w-full bg-slate-50 border border-slate-200 focus:border-brand-accent focus:bg-white focus:ring-2 focus:ring-brand-accent/20 text-slate-800 px-4 py-3 outline-none transition-all rounded-lg" placeholder="john@example.com">
+                <input type="tel" name="phone" required class="w-full bg-slate-50 border border-slate-200 focus:border-brand-accent focus:bg-white focus:ring-2 focus:ring-brand-accent/20 text-slate-800 px-4 py-3 outline-none transition-all rounded-lg" placeholder="07803 162107">
               </div>
             </div>
 
@@ -102,38 +87,21 @@ import Layout from '../layouts/Layout.astro';
 
             <div class="space-y-4">
               <div>
-                <label class="block text-sm font-bold text-slate-700 uppercase mb-2">Address Line 1 *</label>
-                <input type="text" name="address_1" required class="w-full bg-slate-50 border border-slate-200 focus:border-brand-accent focus:bg-white focus:ring-2 focus:ring-brand-accent/20 text-slate-800 px-4 py-3 outline-none transition-all rounded-lg" placeholder="House Name/Number and Street">
+                <label class="block text-sm font-bold text-slate-700 uppercase mb-2">Postcode *</label>
+                <input type="text" name="postcode" required class="w-full bg-slate-50 border border-slate-200 focus:border-brand-accent focus:bg-white focus:ring-2 focus:ring-brand-accent/20 text-slate-800 px-4 py-3 outline-none transition-all uppercase rounded-lg" placeholder="OX26 1AA">
               </div>
-              <div>
-                <label class="block text-sm font-bold text-slate-700 uppercase mb-2">Address Line 2</label>
-                <input type="text" name="address_2" class="w-full bg-slate-50 border border-slate-200 focus:border-brand-accent focus:bg-white focus:ring-2 focus:ring-brand-accent/20 text-slate-800 px-4 py-3 outline-none transition-all rounded-lg" placeholder="Apartment, suite, unit, etc. (optional)">
-              </div>
-              <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div>
-                  <label class="block text-sm font-bold text-slate-700 uppercase mb-2">Town / City *</label>
-                  <input type="text" name="city" required class="w-full bg-slate-50 border border-slate-200 focus:border-brand-accent focus:bg-white focus:ring-2 focus:ring-brand-accent/20 text-slate-800 px-4 py-3 outline-none transition-all rounded-lg" placeholder="e.g. Cardiff">
-                </div>
-                <div>
-                  <label class="block text-sm font-bold text-slate-700 uppercase mb-2">Postcode *</label>
-                  <input type="text" name="postcode" required class="w-full bg-slate-50 border border-slate-200 focus:border-brand-accent focus:bg-white focus:ring-2 focus:ring-brand-accent/20 text-slate-800 px-4 py-3 outline-none transition-all uppercase rounded-lg" placeholder="CF10 1AA">
-                </div>
-              </div>
-            </div>
-
-            <hr class="border-slate-100 my-6" />
-
-            <div class="space-y-6">
+              
               <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
                   <label class="block text-sm font-bold text-slate-700 uppercase mb-2">Service Required *</label>
                   <select name="service" required class="w-full bg-slate-50 border border-slate-200 focus:border-brand-accent focus:bg-white focus:ring-2 focus:ring-brand-accent/20 text-slate-800 px-4 py-3 outline-none transition-all rounded-lg cursor-pointer">
                     <option value="" disabled selected>Select a service...</option>
-                    <option value="Silicone Rendering">Silicone Rendering</option>
-                    <option value="Full Rendering System">Full Rendering System</option>
-                    <option value="W2 Damp Proofing">W2 Damp Proofing</option>
-                    <option value="Surface Preparation & Repair">Surface Preparation & Repair</option>
-                    <option value="Machine Sprayed Application">Machine Sprayed Application</option>
+                    <option value="Plastering & Skimming">Plastering & Skimming</option>
+                    <option value="Venetian Plaster & Micro Cement">Venetian Plaster & Micro Cement</option>
+                    <option value="Plasterboarding & Insulation">Plasterboarding & Insulation</option>
+                    <option value="Stud Walls (Built/Removed)">Stud Walls (Built & Removed)</option>
+                    <option value="Exterior Rendering">Exterior Rendering</option>
+                    <option value="Lathe & Plaster">Lathe & Plaster</option>
                     <option value="Other / General Query">Other / General Query</option>
                   </select>
                 </div>
@@ -151,7 +119,7 @@ import Layout from '../layouts/Layout.astro';
 
               <div>
                 <label class="block text-sm font-bold text-slate-700 uppercase mb-2">Type of Work (Brief Description) *</label>
-                <textarea name="description" rows="4" required class="w-full bg-slate-50 border border-slate-200 focus:border-brand-accent focus:bg-white focus:ring-2 focus:ring-brand-accent/20 text-slate-800 px-4 py-3 outline-none transition-all resize-none rounded-lg" placeholder="Please describe the job (e.g. 3 bed semi, needs old render hacked off and fresh silicone finish)..."></textarea>
+                <textarea name="description" rows="4" required class="w-full bg-slate-50 border border-slate-200 focus:border-brand-accent focus:bg-white focus:ring-2 focus:ring-brand-accent/20 text-slate-800 px-4 py-3 outline-none transition-all resize-none rounded-lg" placeholder="Please describe the job (e.g. 3 bed semi, needs living room skimmed and ceiling boarded)..."></textarea>
               </div>
             </div>
 
@@ -181,24 +149,16 @@ import Layout from '../layouts/Layout.astro';
       
       const name = formData.get('name');
       const phone = formData.get('phone');
-      const email = formData.get('email') || 'Not provided';
-      
-      const address1 = formData.get('address_1');
-      const address2 = formData.get('address_2');
-      const city = formData.get('city');
       const postcode = formData.get('postcode');
       
       const service = formData.get('service');
       const timescale = formData.get('timescale');
       const description = formData.get('description');
       
-      const addressLine2 = address2 ? `${address2}, ` : '';
-      const fullAddress = `${address1}, ${addressLine2}${city}, ${postcode}`;
-
-      const text = `*New Quote Request*%0A%0A*Client Details:*%0A👤 Name: ${name}%0A📞 Phone: ${phone}%0A📧 Email: ${email}%0A%0A*Location:*%0A📍 ${fullAddress}%0A%0A*Job Details:*%0A🛠️ Service: ${service}%0A⏱️ Timescale: ${timescale}%0A%0A*Description:*%0A${description}`;
+      const text = `*New Quote Request*%0A%0A*Client Details:*%0A👤 Name: ${name}%0A📞 Phone: ${phone}%0A📍 Postcode: ${postcode}%0A%0A*Job Details:*%0A🛠️ Service: ${service}%0A⏱️ Timescale: ${timescale}%0A%0A*Description:*%0A${description}`;
       
-      // Updated ProRend WhatsApp Number
-      const whatsappNumber = "447824887087";
+      // Bicester Plasterers WhatsApp Number
+      const whatsappNumber = "447803162107";
       const url = `https://wa.me/${whatsappNumber}?text=${text}`;
       
       window.open(url, '_blank');

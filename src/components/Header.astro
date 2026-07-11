@@ -5,7 +5,6 @@ import QuoteForm from './QuoteForm.astro';
 // Get the current path to highlight the active menu item
 const pathname = Astro.url.pathname;
 const isHome = pathname === '/' || pathname === '';
-const isAbout = pathname.startsWith('/about');
 const isContact = pathname.startsWith('/contact');
 ---
 
@@ -15,29 +14,25 @@ const isContact = pathname.startsWith('/contact');
   <div class="bg-brand-dark text-white text-sm py-2.5 px-4">
     <div class="max-w-7xl mx-auto flex flex-row justify-between items-center w-full">
       
-      <!-- LEFT: Phone (Always visible) & Email (Desktop only) -->
+      <!-- LEFT: Phone (Always visible) -->
       <div class="flex items-center gap-5">
-        <a href="tel:+447824887087" class="flex items-center gap-1.5 hover:text-brand-accent transition font-medium">
+        <a href="tel:+447803162107" class="flex items-center gap-1.5 hover:text-brand-accent transition font-medium">
           <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2a1 1 0 011.11-.21c1.12.45 2.33.69 3.48.69a1 1 0 011 1V20a1 1 0 01-1 1C10.07 21 3 13.93 3 5a1 1 0 011-1h3.34a1 1 0 011 1c0 1.15.24 2.36.69 3.48a1 1 0 01-.21 1.11l-2.2 2.2z"/></svg>
-          <span class="tracking-wide">07824 887087</span>
-        </a>
-        <a href="mailto:contactprorend@gmail.com" class="hidden md:flex items-center gap-1.5 hover:text-brand-accent transition">
-          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 00-2 2v.01L12 13l10-6.99V6a2 2 0 00-2-2z"/><path d="M22 8.99l-10 7L2 8.99V18a2 2 0 002 2h16a2 2 0 002-2V8.99z"/></svg>
-          contactprorend@gmail.com
+          <span class="tracking-wide">07803 162107</span>
         </a>
       </div>
       
       <!-- RIGHT: Announcement (Desktop only) & Socials (Always visible) -->
       <div class="flex items-center gap-4">
-        <span class="hidden md:inline-block mr-2 text-slate-300 font-medium">Serving South Wales & Surrounding Areas</span>
+        <span class="hidden md:inline-block mr-2 text-slate-300 font-medium">Serving Bicester & Surrounding Areas</span>
         
         <!-- Facebook Icon -->
-        <a href="https://www.facebook.com/people/ProRend/61589487530699/" target="_blank" class="hover:text-brand-accent transition">
+        <a href="https://www.facebook.com/people/Bicester-Plasterers/100054220341366/" target="_blank" class="hover:text-brand-accent transition">
           <svg class="w-4 h-4 md:w-5 md:h-5 fill-current" viewBox="0 0 24 24"><path d="M22 12a10 10 0 10-11.5 9.95v-7.04H8v-2.91h2.5V9.41c0-2.47 1.47-3.84 3.72-3.84 1.08 0 2.21.19 2.21.19v2.43h-1.25c-1.23 0-1.62.76-1.62 1.54v1.85H16l-.4 2.91h-2.02V22A10 10 0 0022 12z"/></svg>
         </a>
 
         <!-- WhatsApp Icon -->
-        <a href="https://wa.me/447824887087" target="_blank" class="hover:text-brand-accent transition">
+        <a href="https://wa.me/447803162107" target="_blank" class="hover:text-brand-accent transition">
           <svg class="w-4 h-4 md:w-5 md:h-5 fill-current" viewBox="0 0 24 24"><path d="M12 2a10 10 0 00-8.7 15L2 22l5.1-1.3A10 10 0 1012 2zm0 18a8 8 0 01-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1112 20zm4.3-5.6c-.2-.1-1.3-.6-1.5-.7-.2-.1-.3-.1-.5.1-.1.2-.5.7-.6.8-.1.1-.2.1-.4 0-.2-.1-.8-.3-1.5-1-.6-.5-1-1.1-1.1-1.3-.1-.2 0-.3.1-.4l.3-.4c.1-.1.1-.2.2-.3.1-.1 0-.2 0-.3s-.5-1.2-.7-1.6c-.2-.4-.3-.3-.5-.3h-.4c-.1 0-.3.1-.5.3s-.7.7-.7 1.7.7 2 1 2.2c.1.2 1.6 2.4 3.9 3.3.5.2.9.3 1.2.4.5.2 1 .1 1.3.1.4-.1 1.3-.5 1.5-1 .2-.5.2-.9.1-1 0-.1-.2-.2-.4-.3z"/></svg>
         </a>
       </div>
@@ -45,16 +40,18 @@ const isContact = pathname.startsWith('/contact');
   </div>
 
   <!-- Navbar -->
-  <div class="max-w-7xl mx-auto px-4 py-2 md:py-3 flex justify-between items-center relative z-50 bg-white">
+  <div class="max-w-7xl mx-auto px-4 py-3 md:py-4 flex justify-between items-center relative z-50 bg-white">
     <a href="/" class="flex items-center">
-      <!-- Logo size increased using h-20 md:h-28 and padding adjusted -->
-      <img src="/images/logo.png" alt="ProRend Logo" class="h-20 md:h-28 w-auto object-contain py-1" />
+      <!-- Stylized Text Logo (Smaller on mobile, spaced out, won't wrap) -->
+      <div class="text-xl sm:text-2xl md:text-3xl tracking-tight uppercase leading-none py-1 whitespace-nowrap">
+        <span class="font-black text-brand-dark mr-1.5 md:mr-2">Bicester</span><span class="text-brand-accent font-bold">Plasterers</span>
+      </div>
     </a>
 
     <!-- Desktop Navigation -->
     <nav class="hidden md:flex items-center gap-8">
       <a href="/" class={`pb-1 border-b-2 font-medium transition ${isHome ? 'border-brand-accent text-brand-accent font-bold' : 'border-transparent text-slate-700 hover:text-brand-accent hover:border-brand-accent/50'}`}>Home</a>
-      <a href="/about" class={`pb-1 border-b-2 font-medium transition ${isAbout ? 'border-brand-accent text-brand-accent font-bold' : 'border-transparent text-slate-700 hover:text-brand-accent hover:border-brand-accent/50'}`}>About</a>
+      <a href="/#about" class="pb-1 border-b-2 border-transparent text-slate-700 hover:text-brand-accent hover:border-brand-accent/50 font-medium transition">About</a>
       <a href="/#services" class="pb-1 border-b-2 border-transparent text-slate-700 hover:text-brand-accent hover:border-brand-accent/50 font-medium transition">Services</a>
       <a href="/#gallery" class="pb-1 border-b-2 border-transparent text-slate-700 hover:text-brand-accent hover:border-brand-accent/50 font-medium transition">Gallery</a>
       <a href="/contact" class={`pb-1 border-b-2 font-medium transition ${isContact ? 'border-brand-accent text-brand-accent font-bold' : 'border-transparent text-slate-700 hover:text-brand-accent hover:border-brand-accent/50'}`}>Contact</a>
@@ -65,7 +62,7 @@ const isContact = pathname.startsWith('/contact');
     </nav>
 
     <!-- Mobile Hamburger -->
-    <button id="hamburger" class="md:hidden flex flex-col justify-between w-7 h-5 cursor-pointer z-[60] relative">
+    <button id="hamburger" class="md:hidden flex flex-col justify-between w-7 h-5 cursor-pointer z-[60] relative ml-4">
       <span class="w-full h-0.5 bg-brand-dark transition-all duration-300 origin-left"></span>
       <span class="w-full h-0.5 bg-brand-dark transition-all duration-300"></span>
       <span class="w-full h-0.5 bg-brand-dark transition-all duration-300 origin-left"></span>
@@ -75,7 +72,7 @@ const isContact = pathname.startsWith('/contact');
   <!-- Mobile Menu Overlay -->
   <div id="mobileMenu" class="fixed inset-0 bg-white z-[45] transform translate-x-full transition-transform duration-300 ease-in-out flex flex-col justify-center items-center gap-8 md:hidden">
     <a href="/" class={`mobile-link text-2xl font-bold ${isHome ? 'text-brand-accent underline decoration-brand-accent underline-offset-8' : 'text-slate-600'}`}>Home</a>
-    <a href="/about" class={`mobile-link text-2xl font-bold ${isAbout ? 'text-brand-accent underline decoration-brand-accent underline-offset-8' : 'text-slate-600'}`}>About</a>
+    <a href="/#about" class="mobile-link text-2xl font-bold text-slate-600 hover:text-brand-accent transition">About</a>
     <a href="/#services" class="mobile-link text-2xl font-bold text-slate-600 hover:text-brand-accent transition">Services</a>
     <a href="/#gallery" class="mobile-link text-2xl font-bold text-slate-600 hover:text-brand-accent transition">Gallery</a>
     <a href="/contact" class={`mobile-link text-2xl font-bold ${isContact ? 'text-brand-accent underline decoration-brand-accent underline-offset-8' : 'text-slate-600'}`}>Contact</a>
