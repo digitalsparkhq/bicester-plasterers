@@ -1,0 +1,28 @@
+---
+// src/pages/404.astro
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Page Not Found | Bicester Plasterers" noindex={true}>
+  
+  <section class="min-h-[70vh] flex flex-col items-center justify-center pt-20 pb-16 px-4 bg-brand-light text-center relative z-10">
+    <div class="max-w-2xl mx-auto">
+      
+      <h1 class="text-8xl md:text-9xl font-black text-brand-dark mb-4 drop-shadow-sm">404</h1>
+      
+      <h2 class="text-3xl md:text-4xl font-bold text-brand-dark mb-6">
+        Page Not Found
+      </h2>
+      
+      <p class="text-lg md:text-xl text-slate-600 mb-10 leading-relaxed max-w-lg mx-auto">
+        Oops! It looks like this page has been plastered over. The page you are looking for doesn't exist or has been moved.
+      </p>
+      
+      <a href="/" class="inline-flex items-center justify-center bg-brand-accent hover:opacity-90 text-white font-bold text-lg py-4 px-10 rounded-lg transition-all shadow-lg shadow-brand-accent/20 transform hover:-translate-y-1">
+        Return to Homepage
+      </a>
+
+    </div>
+  </section>
+
+</Layout>

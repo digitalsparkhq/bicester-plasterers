@@ -3,7 +3,49 @@ import Header from '../components/Header.astro';
 import '../styles/global.css';
 import Footer from '../components/Footer.astro';
 
-const { title } = Astro.props;
+// We now accept title, an optional description, and the noindex flag
+const { 
+  title, 
+  description = "Expert plastering services in Bicester. Specialists in skimming, Venetian plaster, micro-cement, rendering, and stud walls. Reliable, local, and extremely clean workmanship.",
+  noindex = false 
+} = Astro.props;
+
+// Get the current page path to build dynamic URLs
+const pathname = Astro.url.pathname;
+const siteUrl = "https://bicesterplasterers.co.uk";
+const currentUrl = `${siteUrl}${pathname}`;
+
+// Schema Markup for Local SEO
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "HomeAndConstructionBusiness",
+  "name": "Bicester Plasterers",
+  "image": `${siteUrl}/images/logo.png`,
+  "telephone": "+447803162107",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Bicester",
+    "addressRegion": "Oxfordshire",
+    "addressCountry": "UK"
+  },
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      "opens": "08:00",
+      "closes": "18:00"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Saturday",
+      "opens": "08:00",
+      "closes": "13:00"
+    }
+  ],
+  "sameAs": [
+    "https://www.facebook.com/people/Bicester-Plasterers/100054220341366/"
+  ]
+};
 ---
 
 <!DOCTYPE html>
@@ -11,10 +53,34 @@ const { title } = Astro.props;
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    
+    <link rel="icon" type="image/png" href="/images/favicon.png" />
     <meta name="generator" content={Astro.generator} />
-    <meta name="description" content="Expert plastering services in Bicester. Specialists in skimming, Venetian plaster, micro-cement, rendering, and stud walls. Reliable, local, and extremely clean workmanship." />
+    <meta name="description" content={description} />
+    
+    <!-- Canonical URL for SEO -->
+    <link rel="canonical" href={currentUrl} />
+    
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    
     <title>{title}</title>
+
+    <!-- Open Graph / Facebook / LinkedIn / WhatsApp -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={currentUrl} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={`${siteUrl}/images/social.jpg`} />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content={currentUrl} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={`${siteUrl}/images/social.jpg`} />
+
+    <!-- JSON-LD Schema Markup -->
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
   </head>
   <body class="bg-brand-light font-sans text-slate-800 antialiased pt-[104px]">
     <Header />

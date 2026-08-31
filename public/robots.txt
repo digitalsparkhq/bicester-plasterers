@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://bicesterplasterers.co.uk/sitemap-index.xml
